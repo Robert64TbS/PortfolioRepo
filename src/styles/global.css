@@ -162,7 +162,19 @@ html {
 }
 
 body {
-  background: var(--smoky-black);
+  /* Grilla tenue de fondo, desvanecida hacia los bordes */
+  --grid-size: 32px;
+  --grid-line: hsla(0, 0%, 100%, 0.045);
+
+  background-color: var(--smoky-black);
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 30%, transparent 40%, var(--smoky-black) 100%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
+  background-position: center, -1px -1px, -1px -1px;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 
@@ -2341,12 +2353,15 @@ textarea.form-input::-webkit-resizer {
   }
 }
 
-/* Botón "Mostrar contactos": área táctil mínima en móvil */
-.info_more-btn {
-  min-width: 44px;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
+/* Botón "Mostrar contactos": área táctil mínima.
+   Solo por debajo de 1250px: ahí arriba la barra lateral muestra los contactos y el botón se oculta. */
+@media (max-width: 1249px) {
+  .info_more-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
 }
 
 /* Enlaces de contacto: alto mínimo de 24px */
@@ -2355,9 +2370,13 @@ textarea.form-input::-webkit-resizer {
 }
 
 /* Medida de lectura y cortes de línea */
-/* Poppins es ancha: 62ch equivale a unos 75 caracteres reales por línea */
+/* Los párrafos de las tarjetas ocupan todo el ancho (decisión del autor: sin hueco a la derecha).
+   En el modal se limita la medida, porque ahí no deja espacio vacío. */
 .about-text p,
-.timeline-text,
+.timeline-text {
+  text-wrap: pretty;
+}
+
 .project-modal-desc,
 .modal-content p {
   max-width: 62ch;
@@ -2373,6 +2392,17 @@ textarea.form-input::-webkit-resizer {
 .h3,
 .h4 {
   text-wrap: balance;
+}
+
+/* Imágenes dentro de contenedores flex: que el texto vecino no las encoja ni las estire */
+.service-icon-box,
+.avatar-box,
+.modal-avatar-box {
+  flex-shrink: 0;
+}
+
+.service-icon-box img {
+  width: 40px;
 }
 
 /* Superficies del navegador */

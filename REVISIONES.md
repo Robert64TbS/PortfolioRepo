@@ -105,7 +105,7 @@ Corregido:
 - [x] Botón "Mostrar contactos" de 20×20 px en móvil → área táctil de 44 px.
 - [x] Íconos de servicios no centrados en móvil (las imágenes eran inline).
 - [x] Movimiento reducido: se quitan escalas y desplazamientos sin anular toda la retroalimentación.
-- [x] Medida de lectura (máx. ~75 caracteres por línea) y `text-wrap` para evitar palabras sueltas.
+- [x] `text-wrap` para evitar palabras sueltas. La medida máxima (~75 caracteres) se aplica solo en el modal: en las tarjetas el texto ocupa todo el ancho (decisión del autor, para no dejar hueco a la derecha).
 - [x] Modal accesible: `role="dialog"`, Escape, foco al botón cerrar y de vuelta al disparador, resto de la página `inert`.
 - [x] Proyectos y testimonios como `<button>` (antes `<a href="#">` y `<div>` clicables), foco visible en todo.
 
