@@ -2249,3 +2249,18 @@ textarea.form-input::-webkit-resizer {
   }
 
 }
+/* cargo de la persona en testimonios (tarjeta y modal) */
+.testimonials-item-role {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  margin-top: -4px;
+  margin-bottom: 7px;
+}
+
+.modal-content .modal-subtitle {
+  font-size: var(--fs-6);
+  color: var(--light-gray-70);
+  font-weight: var(--fw-300);
+  margin-bottom: 10px;
+}

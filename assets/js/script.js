@@ -4,12 +4,12 @@ const translations = {
   es: {
     strings: {
       'meta.title': 'Roberth Torres - Portafolio',
-      'sidebar.role': 'Técnico Ing. de Software con IA',
+      'sidebar.role': 'Desarrollador Backend · PHP / Laravel',
       'sidebar.download': 'Descargar Curriculum',
       'sidebar.showContacts': 'Mostrar Contactos',
       'sidebar.email': 'Correo Electrónico',
-      'sidebar.phone': 'Teléfono',
-      'sidebar.birthday': 'Cumpleaños',
+      'sidebar.phone': 'WhatsApp',
+      'sidebar.whatsapp': 'Enviar mensaje',
       'sidebar.location': 'Ubicación',
       'nav.profile': 'Perfil',
       'nav.resume': 'Resumen',
@@ -17,15 +17,15 @@ const translations = {
       'nav.contact': 'Contacto',
       'nav.language': 'Idioma',
       'about.title': 'Acerca de Mí',
-      'about.p1': 'Soy un técnico profesional de 20 años, dedicado a utilizar todos los recursos en línea para encontrar soluciones innovadoras y eficaces a problemas complejos en programas y aplicaciones',
-      'about.p2': 'Mi compromiso con la puntualidad y la calidad en la entrega de trabajos es una de mis principales fortalezas. Además, tengo una gran capacidad de adaptación al entorno laboral, lo que me permite enfrentar desafíos con agilidad y mantener un enfoque orientado a resultados.',
+      'about.p1': 'Soy desarrollador de software enfocado en backend con PHP, Laravel y MySQL, con experiencia profesional desde 2023. Actualmente doy soporte y mantenimiento al sistema del Programa Nacional "A Comer Pescado", utilizado en las 26 regiones del Perú.',
+      'about.p2': 'He desarrollado sistemas de gestión de transporte, compras e inventario, integrando servicios como Amazon S3 y la API de Google Drive. Me enfoco en entregar a tiempo, escribir código mantenible y adaptarme rápido a cada proyecto.',
       'services.title': '¿Qué estoy haciendo?',
       'services.web.title': 'Desarrollador Web',
       'services.web.desc': 'Uso tecnologías y servicios modernos para crear sitios web y aplicaciones web.',
       'services.db.title': 'Bases de Datos',
       'services.db.desc': 'Diseño y gestión de bases de datos eficientes y seguras para cualquier aplicación.',
-      'services.mobile.title': 'Desarrollo Móvil',
-      'services.mobile.desc': 'Empezando a desarrollar aplicaciones móviles para Android, utilizando tecnologías como React Native.',
+      'services.api.title': 'APIs e Integraciones',
+      'services.api.desc': 'Conecto aplicaciones web con servicios externos como Amazon S3, la API de Google Drive y archivos del SIRE de SUNAT.',
       'testimonials.title': 'Testimonios',
       'resume.title': 'Resumen',
       'resume.education': 'Educación',
@@ -34,7 +34,7 @@ const translations = {
       'portfolio.title': 'Portafolio',
       'portfolio.filter.all': 'Todos',
       'portfolio.filter.web': 'Desarrollo Web',
-      'portfolio.filter.apps': 'Aplicaciones',
+      'portfolio.filter.apps': 'Herramientas',
       'portfolio.filter.select': 'Seleccionar Categoria',
       'projects.registroCompras.title': 'Sistema de Registro de Compras',
       'projects.gestionTransporte.title': 'Sistema de Gestión de Transporte',
@@ -66,12 +66,12 @@ const translations = {
   en: {
     strings: {
       'meta.title': 'Roberth Torres - Portfolio',
-      'sidebar.role': 'Software Engineering Technician with AI',
+      'sidebar.role': 'Backend Developer · PHP / Laravel',
       'sidebar.download': 'Download Resume',
       'sidebar.showContacts': 'Show Contacts',
       'sidebar.email': 'Email',
-      'sidebar.phone': 'Phone',
-      'sidebar.birthday': 'Birthday',
+      'sidebar.phone': 'WhatsApp',
+      'sidebar.whatsapp': 'Send a message',
       'sidebar.location': 'Location',
       'nav.profile': 'Profile',
       'nav.resume': 'Resume',
@@ -79,15 +79,15 @@ const translations = {
       'nav.contact': 'Contact',
       'nav.language': 'Language',
       'about.title': 'About Me',
-      'about.p1': 'I am a 20-year-old professional technician focused on using online resources to find innovative and efficient solutions for complex software and application problems.',
-      'about.p2': 'My commitment to punctuality and quality delivery is one of my main strengths. I also adapt quickly to new work environments, allowing me to face challenges with agility and a results-oriented mindset.',
+      'about.p1': 'I am a backend-focused software developer working with PHP, Laravel and MySQL, with professional experience since 2023. I currently support and maintain the system of the "A Comer Pescado" National Program, used across all 26 regions of Peru.',
+      'about.p2': 'I have built transportation, purchasing and inventory management systems, integrating services such as Amazon S3 and the Google Drive API. I focus on delivering on time, writing maintainable code and adapting quickly to each project.',
       'services.title': 'What am I doing?',
       'services.web.title': 'Web Development',
       'services.web.desc': 'I use modern technologies and services to build websites and web applications.',
       'services.db.title': 'Databases',
       'services.db.desc': 'I design and manage efficient and secure databases for any application.',
-      'services.mobile.title': 'Mobile Development',
-      'services.mobile.desc': 'I am starting to build Android mobile apps using technologies like React Native.',
+      'services.api.title': 'APIs & Integrations',
+      'services.api.desc': 'I connect web applications with external services such as Amazon S3, the Google Drive API and SUNAT SIRE files.',
       'testimonials.title': 'Testimonials',
       'resume.title': 'Resume',
       'resume.education': 'Education',
@@ -96,7 +96,7 @@ const translations = {
       'portfolio.title': 'Portfolio',
       'portfolio.filter.all': 'All',
       'portfolio.filter.web': 'Web Development',
-      'portfolio.filter.apps': 'Applications',
+      'portfolio.filter.apps': 'Tools',
       'portfolio.filter.select': 'Select Category',
       'projects.registroCompras.title': 'Purchase Registration System',
       'projects.gestionTransporte.title': 'Transportation Management System',
@@ -128,12 +128,12 @@ const translations = {
   pt: {
     strings: {
       'meta.title': 'Roberth Torres - Portfólio',
-      'sidebar.role': 'Técnico em Engenharia de Software com IA',
+      'sidebar.role': 'Desenvolvedor Backend · PHP / Laravel',
       'sidebar.download': 'Baixar Currículo',
       'sidebar.showContacts': 'Mostrar Contatos',
       'sidebar.email': 'E-mail',
-      'sidebar.phone': 'Telefone',
-      'sidebar.birthday': 'Aniversário',
+      'sidebar.phone': 'WhatsApp',
+      'sidebar.whatsapp': 'Enviar mensagem',
       'sidebar.location': 'Localização',
       'nav.profile': 'Perfil',
       'nav.resume': 'Resumo',
@@ -141,15 +141,15 @@ const translations = {
       'nav.contact': 'Contato',
       'nav.language': 'Idioma',
       'about.title': 'Sobre Mim',
-      'about.p1': 'Sou um técnico profissional de 20 anos, dedicado a usar recursos online para encontrar soluções inovadoras e eficientes para problemas complexos em softwares e aplicações.',
-      'about.p2': 'Meu compromisso com pontualidade e qualidade na entrega é um dos meus principais pontos fortes. Também tenho grande capacidade de adaptação ao ambiente de trabalho, o que me permite enfrentar desafios com agilidade e foco em resultados.',
+      'about.p1': 'Sou desenvolvedor de software focado em backend com PHP, Laravel e MySQL, com experiência profissional desde 2023. Atualmente dou suporte e manutenção ao sistema do Programa Nacional "A Comer Pescado", utilizado nas 26 regiões do Peru.',
+      'about.p2': 'Desenvolvi sistemas de gestão de transporte, compras e estoque, integrando serviços como Amazon S3 e a API do Google Drive. Meu foco é entregar no prazo, escrever código de fácil manutenção e me adaptar rapidamente a cada projeto.',
       'services.title': 'O que estou fazendo?',
       'services.web.title': 'Desenvolvimento Web',
       'services.web.desc': 'Uso tecnologias e serviços modernos para criar sites e aplicações web.',
       'services.db.title': 'Bancos de Dados',
       'services.db.desc': 'Projeto e gerencio bancos de dados eficientes e seguros para qualquer aplicação.',
-      'services.mobile.title': 'Desenvolvimento Mobile',
-      'services.mobile.desc': 'Estou começando a desenvolver aplicativos Android usando tecnologias como React Native.',
+      'services.api.title': 'APIs e Integrações',
+      'services.api.desc': 'Conecto aplicações web a serviços externos como Amazon S3, a API do Google Drive e arquivos do SIRE da SUNAT.',
       'testimonials.title': 'Depoimentos',
       'resume.title': 'Resumo',
       'resume.education': 'Educação',
@@ -158,7 +158,7 @@ const translations = {
       'portfolio.title': 'Portfólio',
       'portfolio.filter.all': 'Todos',
       'portfolio.filter.web': 'Desenvolvimento Web',
-      'portfolio.filter.apps': 'Aplicativos',
+      'portfolio.filter.apps': 'Ferramentas',
       'portfolio.filter.select': 'Selecionar Categoria',
       'projects.registroCompras.title': 'Sistema de Registro de Compras',
       'projects.gestionTransporte.title': 'Sistema de Gestão de Transporte',
@@ -232,6 +232,7 @@ function renderTestimonials(lang) {
           <img src="${item.avatar}" alt="${item.name}" width="60" data-testimonials-avatar>
         </figure>
         <h4 class="h4 testimonials-item-title" data-testimonials-title>${item.name}</h4>
+        <p class="testimonials-item-role" data-testimonials-role>${item.role || ''}</p>
         <p style="display: none;" data-testimonials-time>${item.time || ''}</p>
         <div class="testimonials-text" data-testimonials-text>
           <p>${item.text}</p>
@@ -396,7 +397,7 @@ document.addEventListener("click", function (e) {
     modalImg.alt = avatar.alt;
     modalTitle.textContent = testimonialItem.querySelector("[data-testimonials-title]").textContent;
     modalText.innerHTML = testimonialItem.querySelector("[data-testimonials-text]").innerHTML;
-    modalTime.textContent = testimonialItem.querySelector("[data-testimonials-time]")?.textContent || "";
+    modalTime.textContent = testimonialItem.querySelector("[data-testimonials-role]")?.textContent || "";
     modalContainer.classList.add("active");
     overlay.classList.add("active");
     document.body.style.overflow = "hidden";

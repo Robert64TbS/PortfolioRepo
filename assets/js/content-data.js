@@ -3,12 +3,14 @@ window.portfolioContent = {
     testimonials: [
       {
         name: "Cristian Vega",
+        role: "Gerente General, Byma-ve Innovation",
         avatar: "./assets/images/avatar-hombre.jpg",
         time: "15 Nov, 2024",
         text: "Roberth fue contratado para desarrollar un sistema de gestión de transporte el cual incluía la creación de una base de datos y la implementación de servicios para guardar archivos, en el cual se desempeñó y adaptó al proyecto con gran facilidad.",
       },
       {
         name: "Carola Gamio",
+        role: "Gerente General, PROEMCO S.A.C.",
         avatar: "./assets/images/avatar-mujer.jpg",
         time: "29 Nov, 2024",
         text: "Roberth nos ayudó a crear un sistema de registro de compras, con la generación de reportes en PDF, control de acceso, gestión de proveedores y productos, y un dashboard de estadísticas. Su trabajo fue excepcional y cumplió con todas nuestras expectativas.",
@@ -31,8 +33,14 @@ window.portfolioContent = {
       {
         company: 'Programa Nacional "A Comer Pescado"',
         role: "Programador",
-        period: "Ago 2025 - Presente",
-        text: "Responsable en dar soporte y mantenimiento al Sistema PNACP desarrollado en PHP puro, con base de datos Mysql, el cual es utilizado por usuarios de las 26 regiones del Perú, para el registro de actividades, generación de reportes, y consultas de información.",
+        period: "Ago 2025 — Presente",
+        text: "Doy soporte y mantenimiento al Sistema PNACP, desarrollado en PHP puro con base de datos MySQL y utilizado por más de 20 usuarios en las 26 regiones del Perú para el registro de actividades, generación de reportes y consultas. Corregí errores de datos y de flujo al guardar y editar registros, y actualmente desarrollo mejoras en el sistema.",
+      },
+      {
+        company: "Byma-ve Innovation",
+        role: "Programador Backend (Remoto)",
+        period: "Jun 2025 — Dic 2025",
+        text: "Trabajo remoto por objetivos, en paralelo a mi puesto principal, a cargo del desarrollo de nuevas funcionalidades y el soporte de los sistemas de la empresa.",
       },
       {
         company: "PROEMCO S.A.C.",
@@ -55,8 +63,8 @@ window.portfolioContent = {
       {
         company: "Byma-ve Innovation",
         role: "Programador Backend",
-        period: "Dec 2023 — Nov 2024",
-        text: "Responsable en el desarrollo backend, para el sistema Bytransload 2.0, con el desarrollo de la base de datos e implementación de bucles en Amazon S3 para archivos.",
+        period: "Dic 2023 — Nov 2024",
+        text: "Responsable en el desarrollo backend, para el sistema Bytransload 2.0, incluyendo el desarrollo de la base de datos y la carga y gestión automatizada de archivos en Amazon S3. Trabajo remoto en paralelo a otros puestos.",
       },
       {
         company: "Byma-ve Innovation",
@@ -66,6 +74,16 @@ window.portfolioContent = {
       },
     ],
     portfolio: [
+      {
+        key: "sistema-pnacp",
+        title: "Sistema PNACP",
+        category: "desarrollo web",
+        categoryLabel: "Desarrollo Web",
+        image: "./assets/images/portafolio/SistemaPNACP.png",
+        alt: "pantalla de inicio de sesión del sistema PNACP",
+        tech: ["PHP", "MySQL"],
+        desc: 'Sistema del Programa Nacional “A Comer Pescado”, utilizado por más de 20 usuarios en las 26 regiones del Perú. Mi rol: soporte, mantenimiento y mejoras.<ul><li>Corrección de errores de datos al guardar y editar registros</li><li>Corrección de errores de flujo en los procesos de registro</li><li>Registro de actividades a nivel nacional</li><li>Generación de reportes y consultas</li><li>Desarrollo de mejoras en curso</li></ul>',
+      },
       {
         key: "registro-compras",
         title: "Sistema de Registro de Compras",
@@ -84,7 +102,7 @@ window.portfolioContent = {
         image: "./assets/images/portafolio/GestionTransporte.png",
         alt: "sistema de gestión de transporte",
         tech: ["PHP", "API", "React", "MySQL", "JavaScript"],
-        desc: "Sistema web para empresas transportistas, que permite gestionar sus operaciones de manera eficiente.<ul><li>Control de acceso</li><li>Registro de operaciones</li><li>Registro de Tarifarios por Clientes y Propio</li><li>Mensajería entre usuarios</li><li>Dashboard estadísticos</li><li>Consultas de seguimientos</li><li>Consultas de liquidaciones</li><li>Generación de reportes PDF y Excel</li></ul>",
+        desc: "Sistema web para empresas transportistas que permite gestionar sus operaciones de manera eficiente. Lo desarrollé como programador backend en Byma-ve Innovation; está en producción desde 2025, lo usan más de 10 usuarios y automatizó el seguimiento de cada paquete desde que el cliente lo entrega hasta que llega a su destino.<ul><li>Control de acceso</li><li>Registro de operaciones</li><li>Registro de Tarifarios por Clientes y Propio</li><li>Mensajería entre usuarios</li><li>Dashboard estadísticos</li><li>Consultas de seguimientos</li><li>Consultas de liquidaciones</li><li>Generación de reportes PDF y Excel</li></ul>",
       },
       {
         key: "inventario",
@@ -110,7 +128,7 @@ window.portfolioContent = {
         key: "convertidor-mp3",
         title: "Convertidor MP3",
         category: "aplicaciones",
-        categoryLabel: "Aplicaciones",
+        categoryLabel: "Herramientas",
         image: "./assets/images/portafolio/ConvertidorMp3.png",
         alt: "convertidor mp3",
         tech: ["Python"],
@@ -122,12 +140,14 @@ window.portfolioContent = {
     testimonials: [
       {
         name: "Cristian Vega",
+        role: "General Manager, Byma-ve Innovation",
         avatar: "./assets/images/avatar-hombre.jpg",
         time: "Nov 15, 2024",
         text: "Roberth was hired to develop a transportation management system that included database creation and file storage services. He performed very well and adapted quickly to the project.",
       },
       {
         name: "Carola Gamio",
+        role: "General Manager, PROEMCO S.A.C.",
         avatar: "./assets/images/avatar-mujer.jpg",
         time: "Nov 29, 2024",
         text: "Roberth helped us build a purchase registration system with PDF report generation, access control, supplier and product management, and a statistics dashboard. His work was outstanding and exceeded our expectations.",
@@ -149,8 +169,14 @@ window.portfolioContent = {
       {
         company: 'Programa Nacional "A Comer Pescado"',
         role: "Programmer",
-        period: "Aug 2025 - Present",
-        text: "Responsible for providing support and maintenance for the PNACP System, developed in pure PHP with a MySQL database, used by users across Peru’s 26 regions for activity records, report generation, and information queries.",
+        period: "Aug 2025 — Present",
+        text: "I support and maintain the PNACP System, built in pure PHP with a MySQL database and used by more than 20 users across all 26 regions of Peru for activity records, reports and queries. I fixed data and workflow errors when saving and editing records, and I am currently developing improvements to the system.",
+      },
+      {
+        company: "Byma-ve Innovation",
+        role: "Backend Developer (Remote)",
+        period: "Jun 2025 — Dec 2025",
+        text: "Remote, goal-based work in parallel with my main position, responsible for developing new features and supporting the company’s systems.",
       },
       {
         company: "PROEMCO S.A.C.",
@@ -174,7 +200,7 @@ window.portfolioContent = {
         company: "Byma-ve Innovation",
         role: "Backend Developer",
         period: "Dec 2023 — Nov 2024",
-        text: "Responsible for backend development for the Bytransload 2.0 system, including database development and implementing loops for Amazon S3 file handling.",
+        text: "Responsible for backend development for the Bytransload 2.0 system, including database development and automated file upload and management on Amazon S3. Remote work in parallel with other positions.",
       },
       {
         company: "Byma-ve Innovation",
@@ -185,13 +211,23 @@ window.portfolioContent = {
     ],
     portfolio: [
       {
+        key: "sistema-pnacp",
+        title: "PNACP System",
+        category: "desarrollo web",
+        categoryLabel: "Web Development",
+        image: "./assets/images/portafolio/SistemaPNACP.png",
+        alt: "PNACP system login screen",
+        tech: ["PHP", "MySQL"],
+        desc: 'System of the “A Comer Pescado” National Program, used by more than 20 users across all 26 regions of Peru. My role: support, maintenance and improvements.<ul><li>Fixed data errors when saving and editing records</li><li>Fixed workflow errors in record processes</li><li>Nationwide activity records</li><li>Reports and queries</li><li>Ongoing improvements</li></ul>',
+      },
+      {
         key: "registro-compras",
         title: "Purchase Registration System",
         category: "desarrollo web",
         categoryLabel: "Web Development",
         image: "./assets/images/portafolio/RegistroCompras.png",
         alt: "purchase registration system",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "Bootstrap"],
+        tech: ["PHP", "MVC", "MySQL", "JavaScript", "Bootstrap"],
         desc: "Web system to speed up and keep track of company purchases.<ul><li>Access control</li><li>Purchase records</li><li>Supplier, category and product management</li><li>PDF report generation</li><li>Statistics dashboard</li><li>Audit log</li></ul>",
       },
       {
@@ -201,8 +237,8 @@ window.portfolioContent = {
         categoryLabel: "Web Development",
         image: "./assets/images/portafolio/GestionTransporte.png",
         alt: "transportation management system",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "jQuery"],
-        desc: "Web system for transport companies that helps manage operations efficiently.<ul><li>Access control</li><li>Operation records</li><li>Rate management by clients and own fleet</li><li>User messaging</li><li>Statistics dashboard</li><li>Tracking queries</li><li>Settlement queries</li><li>PDF and Excel reports</li></ul>",
+        tech: ["PHP", "API", "React", "MySQL", "JavaScript"],
+        desc: "Web system for transport companies that helps manage operations efficiently. I built it as a backend developer at Byma-ve Innovation; it has been in production since 2025, is used by more than 10 users, and automated the tracking of each package from customer drop-off to final destination.<ul><li>Access control</li><li>Operation records</li><li>Rate management by clients and own fleet</li><li>User messaging</li><li>Statistics dashboard</li><li>Tracking queries</li><li>Settlement queries</li><li>PDF and Excel reports</li></ul>",
       },
       {
         key: "inventario",
@@ -211,7 +247,7 @@ window.portfolioContent = {
         categoryLabel: "Web Development",
         image: "./assets/images/portafolio/Inventario.png",
         alt: "inventory system with branches",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript"],
+        tech: ["React", "Laravel", "MySQL", "JavaScript"],
         desc: "Web system to manage inventory in companies with multiple branches.<ul><li>Access control</li><li>Inbound and outbound records</li><li>Branch and product management</li><li>PDF report generation</li><li>Statistics dashboard</li></ul>",
       },
       {
@@ -221,17 +257,17 @@ window.portfolioContent = {
         categoryLabel: "Web Development",
         image: "./assets/images/portafolio/Ecommerce.png",
         alt: "e-commerce system",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "WhatsApp API"],
+        tech: ["React", "Laravel", "MySQL", "JavaScript"],
         desc: "E-commerce with product management and cart redirect to WhatsApp.<ul><li>Admin access control</li><li>Product and category management</li><li>Shopping cart</li></ul>",
       },
       {
         key: "convertidor-mp3",
         title: "MP3 Converter",
         category: "aplicaciones",
-        categoryLabel: "Applications",
+        categoryLabel: "Tools",
         image: "./assets/images/portafolio/ConvertidorMp3.png",
         alt: "mp3 converter",
-        tech: ["Java", "JavaFX", "FFmpeg"],
+        tech: ["Python"],
         desc: "Application to convert YouTube URLs to MP3 with direct download.",
       },
     ],
@@ -240,12 +276,14 @@ window.portfolioContent = {
     testimonials: [
       {
         name: "Cristian Vega",
+        role: "Gerente Geral, Byma-ve Innovation",
         avatar: "./assets/images/avatar-hombre.jpg",
         time: "15 Nov, 2024",
         text: "Roberth foi contratado para desenvolver um sistema de gestão de transporte que incluía a criação de banco de dados e a implementação de serviços para armazenar arquivos. Ele teve ótimo desempenho e se adaptou ao projeto com facilidade.",
       },
       {
         name: "Carola Gamio",
+        role: "Gerente Geral, PROEMCO S.A.C.",
         avatar: "./assets/images/avatar-mujer.jpg",
         time: "29 Nov, 2024",
         text: "Roberth nos ajudou a criar um sistema de registro de compras com geração de relatórios em PDF, controle de acesso, gestão de fornecedores e produtos, e um dashboard de estatísticas. Seu trabalho foi excelente e superou nossas expectativas.",
@@ -254,7 +292,7 @@ window.portfolioContent = {
     education: [
       {
         title: "Universidade Tecnológica do Peru (UTP)",
-        period: "2024 — 1º Ciclo (Disciplinas Convalidadas)",
+        period: "2024 — Presente (Disciplinas Convalidadas)",
         text: "Iniciei estudos em Engenharia de Software na UTP, convalidando várias disciplinas graças à minha formação anterior no SENATI. Essa etapa me permitiu fortalecer conhecimentos-chave em fundamentos de engenharia de software.",
       },
       {
@@ -268,8 +306,14 @@ window.portfolioContent = {
       {
         company: 'Programa Nacional "A Comer Pescado"',
         role: "Programador",
-        period: "Ago 2025 - Presente",
-        text: "Responsável por prestar suporte e manutenção ao Sistema PNACP, desenvolvido em PHP puro com banco de dados MySQL, utilizado por usuários das 26 regiões do Peru para registro de atividades, geração de relatórios e consultas de informações.",
+        period: "Ago 2025 — Presente",
+        text: "Presto suporte e manutenção ao Sistema PNACP, desenvolvido em PHP puro com banco de dados MySQL e utilizado por mais de 20 usuários nas 26 regiões do Peru para registro de atividades, relatórios e consultas. Corrigi erros de dados e de fluxo ao salvar e editar registros, e atualmente desenvolvo melhorias no sistema.",
+      },
+      {
+        company: "Byma-ve Innovation",
+        role: "Desenvolvedor Backend (Remoto)",
+        period: "Jun 2025 — Dez 2025",
+        text: "Trabalho remoto por objetivos, em paralelo ao meu cargo principal, responsável pelo desenvolvimento de novas funcionalidades e pelo suporte aos sistemas da empresa.",
       },
       {
         company: "PROEMCO S.A.C.",
@@ -293,7 +337,7 @@ window.portfolioContent = {
         company: "Byma-ve Innovation",
         role: "Desenvolvedor Backend",
         period: "Dez 2023 — Nov 2024",
-        text: "Responsável pelo desenvolvimento backend do sistema Bytransload 2.0, com desenvolvimento de banco de dados e implementação de loops no Amazon S3 para arquivos.",
+        text: "Responsável pelo desenvolvimento backend do sistema Bytransload 2.0, incluindo o desenvolvimento do banco de dados e o envio e gerenciamento automatizado de arquivos no Amazon S3. Trabalho remoto em paralelo a outros cargos.",
       },
       {
         company: "Byma-ve Innovation",
@@ -304,13 +348,23 @@ window.portfolioContent = {
     ],
     portfolio: [
       {
+        key: "sistema-pnacp",
+        title: "Sistema PNACP",
+        category: "desarrollo web",
+        categoryLabel: "Desenvolvimento Web",
+        image: "./assets/images/portafolio/SistemaPNACP.png",
+        alt: "tela de login do sistema PNACP",
+        tech: ["PHP", "MySQL"],
+        desc: 'Sistema do Programa Nacional “A Comer Pescado”, utilizado por mais de 20 usuários nas 26 regiões do Peru. Meu papel: suporte, manutenção e melhorias.<ul><li>Correção de erros de dados ao salvar e editar registros</li><li>Correção de erros de fluxo nos processos de registro</li><li>Registro de atividades em nível nacional</li><li>Relatórios e consultas</li><li>Desenvolvimento de melhorias em andamento</li></ul>',
+      },
+      {
         key: "registro-compras",
         title: "Sistema de Registro de Compras",
         category: "desarrollo web",
         categoryLabel: "Desenvolvimento Web",
         image: "./assets/images/portafolio/RegistroCompras.png",
         alt: "sistema de registro de compras",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "Bootstrap"],
+        tech: ["PHP", "MVC", "MySQL", "JavaScript", "Bootstrap"],
         desc: "Sistema web para agilizar e registrar as compras de uma empresa.<ul><li>Controle de acesso</li><li>Registro de compras</li><li>Gestão de fornecedores, categorias e produtos</li><li>Geração de relatórios PDF</li><li>Dashboard de estatísticas</li><li>Registro de auditoria</li></ul>",
       },
       {
@@ -320,8 +374,8 @@ window.portfolioContent = {
         categoryLabel: "Desenvolvimento Web",
         image: "./assets/images/portafolio/GestionTransporte.png",
         alt: "sistema de gestão de transporte",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "jQuery"],
-        desc: "Sistema web para empresas de transporte, permitindo gerenciar operações com eficiência.<ul><li>Controle de acesso</li><li>Registro de operações</li><li>Gestão de tabelas de tarifas por clientes e frota própria</li><li>Mensageria entre usuários</li><li>Dashboard estatístico</li><li>Consultas de acompanhamento</li><li>Consultas de liquidações</li><li>Relatórios em PDF e Excel</li></ul>",
+        tech: ["PHP", "API", "React", "MySQL", "JavaScript"],
+        desc: "Sistema web para empresas de transporte, permitindo gerenciar operações com eficiência. Desenvolvi como desenvolvedor backend na Byma-ve Innovation; está em produção desde 2025, é usado por mais de 10 usuários e automatizou o rastreamento de cada pacote desde a entrega pelo cliente até o destino final.<ul><li>Controle de acesso</li><li>Registro de operações</li><li>Gestão de tabelas de tarifas por clientes e frota própria</li><li>Mensageria entre usuários</li><li>Dashboard estatístico</li><li>Consultas de acompanhamento</li><li>Consultas de liquidações</li><li>Relatórios em PDF e Excel</li></ul>",
       },
       {
         key: "inventario",
@@ -330,7 +384,7 @@ window.portfolioContent = {
         categoryLabel: "Desenvolvimento Web",
         image: "./assets/images/portafolio/Inventario.png",
         alt: "sistema de inventário com filiais",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript"],
+        tech: ["React", "Laravel", "MySQL", "JavaScript"],
         desc: "Sistema web para gerenciar estoques em empresas com múltiplas filiais.<ul><li>Controle de acesso</li><li>Registro de entradas e saídas</li><li>Gestão de filiais e produtos</li><li>Geração de relatórios PDF</li><li>Dashboard de estatísticas</li></ul>",
       },
       {
@@ -340,17 +394,17 @@ window.portfolioContent = {
         categoryLabel: "Desenvolvimento Web",
         image: "./assets/images/portafolio/Ecommerce.png",
         alt: "sistema de e-commerce",
-        tech: ["PHP", "Laravel", "MySQL", "JavaScript", "WhatsApp API"],
+        tech: ["React", "Laravel", "MySQL", "JavaScript"],
         desc: "E-commerce com gestão de produtos e carrinho de compras redirecionado para o WhatsApp.<ul><li>Controle de acesso administrativo</li><li>Gestão de produtos e categorias</li><li>Carrinho de compras</li></ul>",
       },
       {
         key: "convertidor-mp3",
         title: "Conversor MP3",
         category: "aplicaciones",
-        categoryLabel: "Aplicativos",
+        categoryLabel: "Ferramentas",
         image: "./assets/images/portafolio/ConvertidorMp3.png",
         alt: "conversor mp3",
-        tech: ["Java", "JavaFX", "FFmpeg"],
+        tech: ["Python"],
         desc: "Aplicativo para converter URLs do YouTube para MP3 com download direto.",
       },
     ],
