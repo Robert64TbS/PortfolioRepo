@@ -14,45 +14,45 @@ Contexto para Claude Code al trabajar en este repositorio.
 
 ## Qué es este proyecto
 
-Portafolio personal **estático** (sin build, sin backend, sin Laravel pese al nombre de la carpeta). Se abre directamente `index.html`.
+Portafolio personal hecho con **Astro 7** (sitio estático). Migrado desde HTML/CSS/JS plano en diciembre de 2026.
 
 ```
-index.html                 Estructura y textos base (con atributos data-i18n)
-assets/css/style.css       Todos los estilos
-assets/js/content-data.js  window.portfolioContent: testimonios, educación, experiencia y proyectos por idioma (es/en/pt)
-assets/js/script.js        Traducciones de la UI, render de secciones, navegación, filtros, modal y formulario
-assets/docs/               CV en PDF (botón "Descargar Curriculum")
-assets/images/             Avatares, íconos, logos de skills y capturas de proyectos (portafolio/)
+src/data/        Fuente única del contenido (proyectos, experiencia, educación, testimonios, perfil, skills)
+src/i18n/ui.ts   Textos de la interfaz por idioma + tipos Lang / Localized
+src/i18n/utils   homeUrl(lang), withBase(path), alternateUrls()
+src/components/  HomePage (compone todo), Sidebar, Navbar, About, Resume, Portfolio, Contact, Modal
+src/layouts/     BaseLayout: <head>, metaetiquetas, Open Graph, hreflang, canonical
+src/pages/       index.astro (es), en/index.astro, pt/index.astro, 404.astro
+src/scripts/     main.ts: pestañas por #hash, filtros, modal, formulario Formspree, favicon al ocultar pestaña
+src/styles/      global.css (heredado del sitio anterior + ajustes al final del archivo)
+public/          CV (docs/Curriculum_Vitae.pdf) y favicons
 ```
+
+Comandos: `npm run dev`, `npm run build`, `npm run preview`, `npm run check`.
 
 ## Cómo funciona
 
-- **Navegación tipo SPA**: botones `data-nav-link` muestran el `<article data-page>` correspondiente (perfil, resumen, portafolio, contacto). El orden de los botones debe coincidir con el de los artículos (`script.js` usa el mismo índice).
-- **Idiomas (es/en/pt)**:
-  - Textos de la UI: objeto `translations` en `script.js`, aplicados a elementos con `data-i18n` / `data-i18n-placeholder`.
-  - Contenido largo: `content-data.js`, renderizado por `renderTestimonials/Education/Experience/Portfolio`.
-  - El idioma se guarda en `localStorage` (`portfolio-lang`); por defecto `es`.
-  - Al agregar o cambiar contenido, actualizar **los tres idiomas** a la vez.
-- **Proyectos**: filtro por `category` (`"desarrollo web"`, `"aplicaciones"`; esta última se muestra como "Herramientas"/"Tools"/"Ferramentas"); el modal muestra `desc` (HTML) y `tech`.
-  - `desc` se inserta dentro de un atributo HTML con comillas dobles (`data-project-desc="..."`): **no usar `"` en `desc`**, usar comillas tipográficas “ ”.
-- **Testimonios**: cada uno tiene `role` (cargo y empresa), que se muestra bajo el nombre y como subtítulo del modal.
-- **Formulario de contacto**: envía a Formspree con `fetch`.
-- **Íconos**: Ionicons 5.5.2 desde unpkg. **Fuente**: Poppins (Google Fonts).
-- El favicon y el título cambian cuando la pestaña queda oculta (`visibilitychange`).
+- **Idiomas**: routing i18n de Astro, `es` por defecto sin prefijo (`/`), `en` en `/en/`, `pt` en `/pt/`. El selector son enlaces ES/EN/PT (no un `<select>`), y conservan el `#hash` de la sección abierta.
+- **Contenido**: cada texto traducible es `Localized` (`{ es, en, pt }`); se lee con `pick(valor, lang)`. Los campos comunes (tecnologías, imagen, categoría) se escriben una sola vez. Al agregar contenido, completar **los tres idiomas**.
+- **Secciones**: una sola página por idioma con cuatro `<article data-page>` (perfil, resumen, portafolio, contacto); `main.ts` muestra una a la vez y actualiza el `#hash`.
+- **Modal**: cada testimonio y proyecto renderiza su contenido en un `<template data-modal-template>`; el script lo clona en el modal. Escape y el fondo cierran; el foco vuelve al disparador; `main` queda `inert` mientras está abierto.
+- **Proyectos**: categorías `web` y `tools` ("Herramientas"). `url` es opcional: si existe, el modal muestra el enlace.
+- **Testimonios**: tienen `role` (cargo y empresa).
+- **Imágenes**: van en `src/assets` e importadas en `src/data`; Astro las convierte a WebP. Los íconos son Ionicons 5.5.2 desde unpkg.
+- **Base path**: `astro.config.mjs` lee `SITE_URL` y `BASE_PATH`. Por defecto el sitio es la raíz de Cloudflare Workers; el workflow de GitHub Pages usa `/PortfolioRepo`. Usar siempre `homeUrl()` / `withBase()` para rutas internas. En Git Bash de Windows, exportar `MSYS_NO_PATHCONV=1` al probar `BASE_PATH`, o la ruta se convierte a una ruta de Windows.
+
+## Despliegue
+
+- Cloudflare Workers (`portfoliorepo.tsroberth64.workers.dev`): `wrangler.jsonc` sirve `dist/`; el build en el panel debe ser `npm run build`.
+- GitHub Pages: `.github/workflows/deploy-pages.yml`; la fuente de Pages debe ser "GitHub Actions".
 
 ## Convenciones
 
-- Comentarios y nombres de archivos/carpetas en español (`portafolio/`, `data-page="resumen"`).
-- `content-data.js` es la fuente de verdad del contenido; el HTML tiene textos de respaldo que hoy están desactualizados.
-- Las categorías internas (`category`) se mantienen en español en todos los idiomas; solo cambia `categoryLabel`.
-
-## Estado y pendientes
-
-- Las revisiones pendientes están en `REVISIONES.md` (fechas, textos, privacidad, posicionamiento, SEO, enlaces de proyectos).
-- El stack (`tech`) de cada proyecto es el de la versión en español; EN y PT ya están igualados a él.
-- **Plan decidido:** primero corregir el contenido (secciones 1–4 de `REVISIONES.md`) en el sitio actual; luego migrar a **Astro** (sección 7), con rutas por idioma (`/`, `/en/`, `/pt/`) y content collections. Las mejoras técnicas/SEO (sección 5) se hacen durante la migración, no en el código actual.
+- Comentarios y textos en español; ids de sección en español (`perfil`, `resumen`, `portafolio`, `contacto`).
+- Títulos en mayúscula inicial (no "Title Case").
+- Pendientes en `REVISIONES.md`.
 
 ## Cuidado
 
-- No publicar ni ampliar datos personales (teléfono, fecha de nacimiento, ubicación exacta); la tendencia es reducirlos.
+- No publicar ni ampliar datos personales (fecha de nacimiento, ubicación exacta); el teléfono solo aparece dentro del enlace de WhatsApp.
 - No hacer commit ni push sin que el autor lo pida.

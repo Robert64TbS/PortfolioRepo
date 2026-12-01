@@ -1,0 +1,56 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class="contact" id="contacto" data-page="contacto" aria-labelledby="contacto-title">
+  <header>
+    <h2 class="h2 article-title" id="contacto-title">{t('contact.title')}</h2>
+  </header>
+
+  <section class="contact-form" aria-labelledby="form-title">
+    <h3 class="h3 form-title" id="form-title">{t('contact.form.title')}</h3>
+
+    <form
+      method="post"
+      action={profile.formEndpoint}
+      class="form"
+      data-form
+      data-msg-sending={t('contact.form.sending')}
+      data-msg-success={t('contact.form.success')}
+      data-msg-error={t('contact.form.error')}
+      data-msg-network={t('contact.form.network')}
+    >
+      <div class="input-wrapper">
+        <label class="form-field">
+          <span class="sr-only">{t('contact.form.name')}</span>
+          <input type="text" name="Nombre" class="form-input" placeholder={t('contact.form.name')} autocomplete="name" required />
+        </label>
+        <label class="form-field">
+          <span class="sr-only">{t('contact.form.email')}</span>
+          <input type="email" name="Email" class="form-input" placeholder={t('contact.form.email')} autocomplete="email" required />
+        </label>
+      </div>
+
+      <label class="form-field">
+        <span class="sr-only">{t('contact.form.message')}</span>
+        <textarea name="Mensaje" class="form-input" placeholder={t('contact.form.message')} required></textarea>
+      </label>
+
+      <div class="form-footer">
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <button class="form-btn" type="submit" disabled data-form-btn>
+          <ion-icon name="paper-plane" aria-hidden="true"></ion-icon>
+          <span data-form-btn-label>{t('contact.form.send')}</span>
+        </button>
+      </div>
+    </form>
+  </section>
+</article>

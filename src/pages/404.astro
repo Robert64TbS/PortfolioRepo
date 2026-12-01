@@ -1,0 +1,55 @@
+---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '../styles/global.css';
+import { homeUrl, withBase } from '../i18n/utils';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Página no encontrada · Roberth Torres</title>
+    <link rel="icon" type="image/png" href={withBase('favicon-derrame.png')} />
+  </head>
+  <body>
+    <main class="not-found">
+      <article class="active">
+        <h1 class="h2 article-title">404</h1>
+        <p class="not-found-text">Esta página no existe. · This page does not exist. · Esta página não existe.</p>
+        <p class="not-found-links">
+          <a href={homeUrl('es')}>Ir al inicio</a>
+          <a href={homeUrl('en')} lang="en">Go home</a>
+          <a href={homeUrl('pt')} lang="pt-BR">Ir para o início</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
+
+<style>
+  .not-found {
+    max-width: 560px;
+    margin: 15vh auto;
+  }
+
+  .not-found-text {
+    color: var(--light-gray);
+    font-size: var(--fs-6);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .not-found-links a {
+    color: var(--orange-yellow-crayola);
+    font-size: var(--fs-6);
+  }
+</style>

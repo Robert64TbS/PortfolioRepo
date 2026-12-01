@@ -1,61 +1,49 @@
-<div align="center">
-  <img height="150" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2N5NXVodTV2NXZ4bXBzN2tzanp3b3N6dGw5ZDBnNHg5b2c5bW9xNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JqmupuTVZYaQX5s094/giphy.gif"  />
-</div>
+# Portafolio · Roberth Torres
 
-###
+Portafolio personal de **Roberth Torres Solano**, desarrollador backend (PHP / Laravel / MySQL) en Lima, Perú.
 
-<div align="center">
-  <a href="https://www.linkedin.com/in/roberth-giancarlo-torres-solano/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="linkedin logo"  />
-  </a>
-</div>
+- Sitio: <https://portfoliorepo.tsroberth64.workers.dev>
+- También en GitHub Pages: <https://robert64tbs.github.io/PortfolioRepo/>
+- Idiomas: español (`/`), inglés (`/en/`) y portugués (`/pt/`)
 
-###
+## Tecnologías
 
-<div align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=Robert64TbS.Robert64TbS&"  />
-</div>
+- [Astro](https://astro.build) 7: sitio estático, una página por idioma con su propia URL.
+- TypeScript para los datos y el script del cliente.
+- CSS propio (`src/styles/global.css`), fuente Poppins autoalojada con `@fontsource/poppins`.
+- Imágenes optimizadas a WebP con `astro:assets`.
+- Formulario de contacto con [Formspree](https://formspree.io).
 
-###
+## Desarrollo
 
-<h1 align="center">Hola, estoy aquí 👋</h1>
+Requiere Node 22 o superior.
 
-###
+```bash
+npm install
+npm run dev      # servidor local en http://localhost:4321
+npm run build    # genera dist/
+npm run preview  # sirve dist/
+npm run check    # verificación de tipos
+```
 
-<h3 align="left">👩‍💻  Acerca de mí</h3>
+## Estructura
 
-###
+```
+src/
+  data/        Contenido: proyectos, experiencia, educación, testimonios y perfil (una sola fuente, textos en es/en/pt)
+  i18n/        Textos de la interfaz y utilidades de idioma
+  components/  Sidebar, Navbar, About, Resume, Portfolio, Contact, Modal
+  layouts/     BaseLayout (metaetiquetas, Open Graph, hreflang)
+  pages/       index (es), en/, pt/ y 404
+  scripts/     Interactividad: secciones, filtros, modal, formulario
+  styles/      global.css
+  assets/      Imágenes (se optimizan al compilar)
+public/        CV en PDF y favicons
+```
 
-<p align="left">Soy de Perú<br><br>- 🔭 Estoy trabajando como desarrollador de software<br>- 📚 Actualmente estoy aprendiendo Laravel<br>- ⚡ En mis tiempos libres me gusta jugar videojuegos</p>
+Para agregar o editar un proyecto, una experiencia o un testimonio, se modifica el archivo correspondiente en `src/data/`; cada texto lleva sus tres idiomas (`{ es, en, pt }`).
 
-###
+## Despliegue
 
-<h3 align="left">🛠 Lenguaje y herramientas</h3>
-
-###
-
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" height="40" alt="php logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="40" alt="mysql logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="40" alt="react logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" height="40" alt="laravel logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="40" alt="css logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="40" alt="java logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo"  />
-</div>
-
-###
-
-<img src="https://raw.githubusercontent.com/Robert64TbS/Robert64TbS/output/snake.svg" alt="Snake animation" />
-
-###
+- **Cloudflare Workers** (sitio principal): `wrangler.jsonc` publica `dist/`. En el panel de Cloudflare el comando de build debe ser `npm run build`.
+- **GitHub Pages**: el workflow `.github/workflows/deploy-pages.yml` compila con `BASE_PATH=/PortfolioRepo` en cada push a `main`. En *Settings → Pages* la fuente debe ser **GitHub Actions**.

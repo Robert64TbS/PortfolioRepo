@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { pick, useTranslations, type Lang } from '../i18n/ui';
+import { education } from '../data/education';
+import { experience } from '../data/experience';
+import { skills } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<article class="resume" id="resumen" data-page="resumen" aria-labelledby="resumen-title">
+  <header>
+    <h2 class="h2 article-title" id="resumen-title">{t('resume.title')}</h2>
+  </header>
+
+  <section class="timeline" aria-labelledby="experience-title">
+    <div class="title-wrapper">
+      <div class="icon-box" aria-hidden="true">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </div>
+      <h3 class="h3" id="experience-title">{t('resume.experience')}</h3>
+    </div>
+
+    <ol class="timeline-list">
+      {
+        experience.map((item) => (
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">{pick(item.role, lang)}</h4>
+            <p class="timeline-meta">
+              <span class="timeline-company">{item.company}</span>
+              <span class="timeline-period">{pick(item.period, lang)}</span>
+            </p>
+            <p class="timeline-text">{pick(item.text, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="timeline" aria-labelledby="education-title">
+    <div class="title-wrapper">
+      <div class="icon-box" aria-hidden="true">
+        <ion-icon name="book-outline"></ion-icon>
+      </div>
+      <h3 class="h3" id="education-title">{t('resume.education')}</h3>
+    </div>
+
+    <ol class="timeline-list">
+      {
+        education.map((item) => (
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">{pick(item.title, lang)}</h4>
+            <p class="timeline-meta">
+              <span class="timeline-period">{pick(item.period, lang)}</span>
+            </p>
+            <p class="timeline-text">{pick(item.text, lang)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="skills" aria-labelledby="skills-title">
+    <h3 class="h3 skills-title" id="skills-title">{t('resume.skills')}</h3>
+
+    <ul class="skills-list has-scrollbar">
+      {
+        skills.map((skill) => (
+          <li class="skill-item">
+            <Image src={skill.logo} alt="" width={48} height={48} class="skill-icon" />
+            <span class="skill-name">{skill.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>

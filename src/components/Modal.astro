@@ -1,0 +1,20 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="modal-container" data-modal-container>
+  <div class="overlay" data-overlay></div>
+  <section class="testimonials-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" data-modal>
+    <button class="modal-close-btn" type="button" data-modal-close aria-label={t('modal.close')}>
+      <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <div class="modal-body" data-modal-body></div>
+  </section>
+</div>

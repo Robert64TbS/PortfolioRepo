@@ -1,0 +1,63 @@
+---
+import '@fontsource/poppins/300.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import { languages, useTranslations, type Lang } from '../i18n/ui';
+import { alternateUrls, homeUrl, withBase } from '../i18n/utils';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const title = t('meta.title');
+const description = t('meta.description');
+const canonical = Astro.site ? new URL(homeUrl(lang), Astro.site).href : undefined;
+const alternates = alternateUrls(Astro.site);
+const ogImage = await getImage({ src: profile.avatar, format: 'png', width: 400 });
+const ogImageUrl = Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage.src;
+const faviconDefault = withBase('favicon-cafe.png');
+const faviconHidden = withBase('favicon-derrame.png');
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alt) => <link rel="alternate" hreflang={languages[alt.lang].htmlLang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="theme-color" content="#121212" />
+    <link id="favicon" rel="icon" type="image/png" href={faviconDefault} />
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js" is:inline></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js" is:inline></script>
+  </head>
+
+  <body
+    data-hidden-title={t('meta.hiddenTitle')}
+    data-favicon-default={faviconDefault}
+    data-favicon-hidden={faviconHidden}
+  >
+    <slot />
+  </body>
+</html>
