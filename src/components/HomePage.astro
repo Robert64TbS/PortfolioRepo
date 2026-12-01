@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from './Sidebar.astro';
+import Navbar from './Navbar.astro';
+import About from './About.astro';
+import Resume from './Resume.astro';
+import Portfolio from './Portfolio.astro';
+import Contact from './Contact.astro';
+import Modal from './Modal.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <main data-main>
+    <Sidebar lang={lang} />
+
+    <div class="main-content">
+      <Navbar lang={lang} />
+      <About lang={lang} />
+      <Resume lang={lang} />
+      <Portfolio lang={lang} />
+      <Contact lang={lang} />
+    </div>
+  </main>
+
+  <Modal lang={lang} />
+</BaseLayout>
+
+<script>
+  import '../scripts/main';
+</script>

@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { withBase } from '../i18n/utils';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<aside class="sidebar" data-sidebar>
+  <div class="sidebar-info">
+    <figure class="avatar-box">
+      <Image src={profile.avatar} alt={profile.shortName} width={150} densities={[1, 2]} loading="eager" />
+    </figure>
+
+    <div class="info-content">
+      <h1 class="name" title={profile.shortName}>{profile.name}</h1>
+      <p class="title">{t('sidebar.role')}</p>
+
+      <a href={withBase(profile.cv)} class="form-btn form-btn-small" download>
+        <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+        <span>{t('sidebar.download')}</span>
+      </a>
+    </div>
+
+    <button
+      class="info_more-btn"
+      type="button"
+      data-sidebar-btn
+      aria-expanded="false"
+      aria-controls="sidebar-contacts"
+    >
+      <span>{t('sidebar.showContacts')}</span>
+      <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-info_more" id="sidebar-contacts">
+    <div class="separator"></div>
+
+    <ul class="contacts-list">
+      <li class="contact-item">
+        <div class="icon-box" aria-hidden="true">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">{t('sidebar.email')}</p>
+          <a href={`mailto:${profile.email}`} class="contact-link">{profile.email}</a>
+        </div>
+      </li>
+
+      <li class="contact-item">
+        <div class="icon-box" aria-hidden="true">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">{t('sidebar.phone')}</p>
+          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" class="contact-link">
+            {t('sidebar.whatsapp')}
+          </a>
+        </div>
+      </li>
+
+      <li class="contact-item">
+        <div class="icon-box" aria-hidden="true">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <div class="contact-info">
+          <p class="contact-title">{t('sidebar.location')}</p>
+          <address>{t('sidebar.locationValue')}</address>
+        </div>
+      </li>
+    </ul>
+
+    <div class="separator"></div>
+
+    <ul class="social-list">
+      <li class="social-item">
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label={t('social.linkedin')}>
+          <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+        </a>
+      </li>
+      <li class="social-item">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="social-link" aria-label={t('social.github')}>
+          <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>

@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { pick, useTranslations, type Lang } from '../i18n/ui';
+import { projectCategories, projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const categoryLabel = (id: string) => pick(projectCategories.find((c) => c.id === id)!.label, lang);
+const filters = [{ id: 'all', label: t('portfolio.filter.all') }, ...projectCategories.map((c) => ({ id: c.id, label: pick(c.label, lang) }))];
+---
+
+<article class="portfolio" id="portafolio" data-page="portafolio" aria-labelledby="portafolio-title">
+  <header>
+    <h2 class="h2 article-title" id="portafolio-title">{t('portfolio.title')}</h2>
+  </header>
+
+  <section class="projects">
+    <div class="filter-list" role="group" aria-label={t('portfolio.filter.label')}>
+      {
+        filters.map((filter, i) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: i === 0 }]}
+            data-filter-btn={filter.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="filter-select-box">
+      <label for="project-filter" class="sr-only">{t('portfolio.filter.label')}</label>
+      <select id="project-filter" class="filter-select" data-filter-select>
+        {filters.map((filter) => <option value={filter.id}>{filter.label}</option>)}
+      </select>
+      <ion-icon name="chevron-down" class="select-icon" aria-hidden="true"></ion-icon>
+    </div>
+
+    <ul class="project-list">
+      {
+        projects.map((project, i) => (
+          <li class="project-item active" data-filter-item data-category={project.category}>
+            <button
+              type="button"
+              class="project-btn"
+              data-modal-open={`project-${project.key}`}
+              aria-label={`${t('portfolio.open')} ${pick(project.title, lang)}`}
+            >
+              <figure class="project-img">
+                <div class="project-item-icon-box" aria-hidden="true">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </div>
+                <Image
+                  src={project.image}
+                  alt={pick(project.alt, lang)}
+                  widths={[400, 800]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 580px) 50vw, 100vw"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                />
+              </figure>
+              <h3 class="project-title">{pick(project.title, lang)}</h3>
+              <p class="project-category">{categoryLabel(project.category)}</p>
+            </button>
+
+            <template data-modal-template={`project-${project.key}`}>
+              <div class="modal-content">
+                <h4 class="h3 modal-title" data-modal-title>{pick(project.title, lang)}</h4>
+                <p class="modal-subtitle">{categoryLabel(project.category)}</p>
+                <div class="project-modal-desc">
+                  <p>{pick(project.summary, lang)}</p>
+                  {pick(project.features, lang).length > 0 && (
+                    <ul>
+                      {pick(project.features, lang).map((feature) => <li>{feature}</li>)}
+                    </ul>
+                  )}
+                </div>
+                <div class="project-tech-wrapper">
+                  <h5 class="project-tech-title">{t('portfolio.tech')}</h5>
+                  <ul class="project-tech-list">
+                    {project.tech.map((tech) => <li class="project-tech-tag">{tech}</li>)}
+                  </ul>
+                </div>
+                {project.url && (
+                  <a href={project.url} class="project-link" target="_blank" rel="noopener noreferrer">
+                    {project.url.replace(/^https?:\/\//, '')}
+                  </a>
+                )}
+              </div>
+            </template>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>

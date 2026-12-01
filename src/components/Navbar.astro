@@ -1,0 +1,59 @@
+---
+import { languages, langs, useTranslations, type Lang } from '../i18n/ui';
+import { homeUrl } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const sections = [
+  { id: 'perfil', label: t('nav.profile') },
+  { id: 'resumen', label: t('nav.resume') },
+  { id: 'portafolio', label: t('nav.portfolio') },
+  { id: 'contacto', label: t('nav.contact') },
+] as const;
+---
+
+<nav class="navbar" aria-label={t('nav.label')}>
+  <ul class="navbar-list">
+    {
+      sections.map((section, i) => (
+        <li class="navbar-item">
+          <a
+            href={`#${section.id}`}
+            class:list={['navbar-link', { active: i === 0 }]}
+            data-nav-link={section.id}
+            aria-current={i === 0 ? 'page' : undefined}
+          >
+            {section.label}
+          </a>
+        </li>
+      ))
+    }
+
+    <li class="navbar-item navbar-lang-item">
+      <ul class="lang-switch" aria-label={t('nav.language')}>
+        {
+          langs.map((code) => (
+            <li>
+              <a
+                href={homeUrl(code)}
+                class:list={['lang-link', { active: code === lang }]}
+                hreflang={languages[code].htmlLang}
+                lang={languages[code].htmlLang}
+                aria-current={code === lang ? 'true' : undefined}
+                title={languages[code].label}
+                data-lang-link
+              >
+                {code.toUpperCase()}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+  </ul>
+</nav>

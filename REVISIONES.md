@@ -21,7 +21,7 @@ Marca cada punto con `[x]` cuando quede resuelto.
 
 - [x] Confirmar el stack real de cada proyecto → **decisión: la versión en español es la correcta.**
 - [x] Igualar `tech` en EN y PT a la versión en español.
-- [ ] Sacar `tech` fuera de los bloques por idioma (una sola fuente por proyecto) para que no vuelvan a divergir → se hará en la migración a Astro (sección 7).
+- [x] `tech` definido una sola vez por proyecto en `src/data/projects.ts` (migración a Astro).
 
 ### 1.2 Fechas y periodos
 - [x] Byma-ve "Dic 2023 — Nov 2024" es correcto (remoto, en paralelo); se indica en el texto. Agregado también Byma-ve "Jun 2025 — Dic 2025" (remoto por objetivos, en paralelo).
@@ -37,13 +37,13 @@ Marca cada punto con `[x]` cuando quede resuelto.
 
 - [ ] **(Pendiente: subir los repos)** Agregar enlace a GitHub y/o demo. Gestión de Transporte es privado del cliente (queda sin enlace); el resto aún no está publicado.
 - [x] Rol y resultados en Gestión de Transporte (Byma-ve, +10 usuarios, seguimiento automatizado de paquetes, en producción desde 2025) y en PNACP. Pendiente para el resto si hay métricas.
-- [x] Proyecto "Sistema PNACP" agregado al portafolio (captura del login en `assets/images/portafolio/SistemaPNACP.png`) y experiencia ampliada (+20 usuarios, corrección de errores de datos y de flujo, mejoras en curso).
-- [x] Convertidor MP3: se mantiene (decisión del autor), en la categoría renombrada "Herramientas" / "Tools" / "Ferramentas" (valor interno `aplicaciones`).
+- [x] Proyecto "Sistema PNACP" agregado al portafolio (captura del login en `src/assets/images/portafolio/SistemaPNACP.png`) y experiencia ampliada (+20 usuarios, corrección de errores de datos y de flujo, mejoras en curso).
+- [x] Convertidor MP3: se mantiene (decisión del autor), en la categoría renombrada "Herramientas" / "Tools" / "Ferramentas" (valor interno `tools`).
 
 ## 3. Privacidad
 
 - [x] Quitar la fecha de nacimiento del sidebar (y la clave `sidebar.birthday`).
-- [x] Quitar el mapa de Google Maps de la sección Contacto (los estilos `.mapbox` quedan en el CSS; se limpian en la migración).
+- [x] Quitar el mapa de Google Maps de la sección Contacto (estilos `.mapbox` eliminados en la migración).
 - [x] Mostrar solo "Lima, Perú" en lugar del distrito.
 - [x] Teléfono reemplazado por enlace de WhatsApp (`wa.me`) con el texto "Enviar mensaje".
 
@@ -55,19 +55,19 @@ Marca cada punto con `[x]` cuando quede resuelto.
 - [x] Testimonios: cargo y empresa agregados (Gerente General de Byma-ve Innovation y de PROEMCO S.A.C.), visibles en la tarjeta y en el modal.
 - [ ] Testimonios: evaluar fotos reales en lugar de avatares de stock.
 - [x] Skills: quitado "Office".
-- [ ] Skills: agregar Git, AWS S3, APIs REST, Google APIs (faltan los logos SVG; hacerlo en la migración a Astro).
+- [x] Skills: agregados Git y AWS (logos de devicon), con el nombre visible bajo cada logo. APIs REST y Google APIs ya se mencionan en "APIs e integraciones".
 
 ## 5. Técnico / SEO
 
-> Los puntos de esta sección se resuelven mejor durante la migración a Astro (sección 7). No aplicarlos sobre el código actual para no duplicar trabajo.
+> Resuelto durante la migración a Astro (sección 7).
 
-- [ ] Contenido duplicado: el HTML tiene textos fijos que luego `content-data.js` reemplaza; el HTML está desactualizado (no incluye PNACP). Dejar una sola fuente.
-- [ ] Agregar `<meta name="description">` y etiquetas Open Graph (`og:title`, `og:description`, `og:image`, `og:url`).
-- [ ] Convertir las capturas de `assets/images/portafolio/` (110–260 KB en PNG) a WebP.
-- [ ] `index.html:252`: el `src` de `icon-design.svg` tiene un salto de línea dentro de la ruta.
-- [ ] Reemplazar los `alert()` del formulario de contacto por un mensaje dentro de la página.
-- [ ] Agregar `aria-label` a los enlaces de redes sociales (solo tienen ícono) y `rel="noopener"` a los `target="_blank"`.
-- [ ] README: describir este proyecto (captura, enlace al sitio, tecnologías) en lugar del perfil de GitHub.
+- [x] Contenido duplicado: el HTML tiene textos fijos que luego `content-data.js` reemplaza; el HTML está desactualizado (no incluye PNACP). Dejar una sola fuente.
+- [x] Agregar `<meta name="description">` y etiquetas Open Graph (`og:title`, `og:description`, `og:image`, `og:url`).
+- [x] Convertir las capturas de `assets/images/portafolio/` (110–260 KB en PNG) a WebP.
+- [x] `index.html:252`: el `src` de `icon-design.svg` tiene un salto de línea dentro de la ruta.
+- [x] Reemplazar los `alert()` del formulario de contacto por un mensaje dentro de la página.
+- [x] Agregar `aria-label` a los enlaces de redes sociales (solo tienen ícono) y `rel="noopener"` a los `target="_blank"`.
+- [x] README: describir este proyecto (captura, enlace al sitio, tecnologías) en lugar del perfil de GitHub.
 
 ## 6. Extras opcionales
 
@@ -86,14 +86,32 @@ Decisión: migrar el sitio a [Astro](https://astro.build) **después** de correg
 - Sigue siendo un sitio estático, sin servidor; y suma como muestra de un stack moderno.
 
 **Tareas**
-- [ ] Crear el proyecto Astro y mover `assets/` (CSS, imágenes, CV).
-- [ ] Pasar el contenido de `content-data.js` a content collections (proyectos, experiencia, educación, testimonios), con `tech`, `image` y `category` comunes y solo los textos por idioma.
-- [ ] Pasar las traducciones de UI de `script.js` a archivos de i18n y configurar el routing de idiomas de Astro (`es` por defecto, `en`, `pt`).
-- [ ] Dividir `index.html` en componentes: Sidebar, Navbar, About, Resume, Portfolio, Contact, Modal.
-- [ ] Reescribir la interactividad mínima (navegación entre secciones, filtros, modal, formulario Formspree) como scripts del cliente.
-- [ ] Resolver aquí la sección 5: metaetiquetas y Open Graph por idioma, imágenes WebP, `aria-label`, mensajes del formulario sin `alert()`.
-- [ ] Configurar el despliegue (GitHub Pages con GitHub Actions, Netlify o Vercel).
-- [ ] Actualizar `README.md` y `CLAUDE.md` con la nueva estructura y comandos (`npm run dev`, `npm run build`).
+- [x] Crear el proyecto Astro y mover `assets/` (CSS, imágenes, CV).
+- [x] Pasar el contenido de `content-data.js` a módulos TypeScript tipados en `src/data/` (más simple que content collections para este tamaño) (proyectos, experiencia, educación, testimonios), con `tech`, `image` y `category` comunes y solo los textos por idioma.
+- [x] Pasar las traducciones de UI de `script.js` a archivos de i18n y configurar el routing de idiomas de Astro (`es` por defecto, `en`, `pt`).
+- [x] Dividir `index.html` en componentes: Sidebar, Navbar, About, Resume, Portfolio, Contact, Modal.
+- [x] Reescribir la interactividad mínima (navegación entre secciones, filtros, modal, formulario Formspree) como scripts del cliente.
+- [x] Resolver aquí la sección 5: metaetiquetas y Open Graph por idioma, imágenes WebP, `aria-label`, mensajes del formulario sin `alert()`.
+- [x] Configurar el despliegue: `wrangler.jsonc` (Cloudflare Workers) y workflow de GitHub Pages.
+- [ ] **(Pendiente: acción del autor)** Cloudflare: comando de build `npm run build` en el panel. GitHub: Settings → Pages → Source = "GitHub Actions".
+- [x] Actualizar `README.md` y `CLAUDE.md` con la nueva estructura y comandos (`npm run dev`, `npm run build`).
+
+## 8. Auditoría de impeccable (después de la migración)
+
+Corregido:
+- [x] Avatar del sidebar y de testimonios deformados o encimados en móvil (tamaños base que antes venían del HTML).
+- [x] Selector de idioma: el `<select>` cambiaba de página al elegir (WCAG 3.2.2) → enlaces ES / EN / PT con `aria-current`.
+- [x] Placeholders del formulario (sus únicas etiquetas visibles) con contraste bajo → `--light-gray-70` (~6:1).
+- [x] Botón "Mostrar contactos" de 20×20 px en móvil → área táctil de 44 px.
+- [x] Íconos de servicios no centrados en móvil (las imágenes eran inline).
+- [x] Movimiento reducido: se quitan escalas y desplazamientos sin anular toda la retroalimentación.
+- [x] Medida de lectura (máx. ~75 caracteres por línea) y `text-wrap` para evitar palabras sueltas.
+- [x] Modal accesible: `role="dialog"`, Escape, foco al botón cerrar y de vuelta al disparador, resto de la página `inert`.
+- [x] Proyectos y testimonios como `<button>` (antes `<a href="#">` y `<div>` clicables), foco visible en todo.
+
+Pendiente (menor):
+- [ ] Ionicons se carga desde unpkg (2 scripts de terceros); reemplazar por SVG locales.
+- [ ] Logos de skills en gris al 60 % hasta pasar el mouse; en pantallas táctiles nunca se ven en color.
 
 ---
 
@@ -102,4 +120,5 @@ Decisión: migrar el sitio a [Astro](https://astro.build) **después** de correg
 1. ~~Corregir las tecnologías inconsistentes (1.1).~~ Hecho.
 2. ~~Resto del contenido (1.2, 1.3, 3, 4).~~ Hecho, salvo los puntos marcados como pendientes.
 3. ~~Rol y resultados (2).~~ Hecho; los enlaces de GitHub quedan pendientes hasta subir los repos.
-4. Migrar a Astro (7), resolviendo ahí la sección 5.
+4. ~~Migrar a Astro (7) y sección 5.~~ Hecho.
+5. ~~Revisión de impeccable (8).~~ Hecho.

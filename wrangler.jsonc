@@ -1,0 +1,13 @@
+// Cloudflare Workers (sitio principal: portfoliorepo.tsroberth64.workers.dev).
+// En el panel de Cloudflare → Workers → portfoliorepo → Settings → Build:
+//   Build command:  npm run build
+//   Deploy command: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfoliorepo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

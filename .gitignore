@@ -1,0 +1,13 @@
+# dependencias y build
+node_modules/
+dist/
+.astro/
+
+# entorno
+.env
+.env.*
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
