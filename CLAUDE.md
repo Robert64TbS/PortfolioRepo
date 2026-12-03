@@ -41,12 +41,11 @@ Comandos: `npm run dev`, `npm run build`, `npm run preview`, `npm run check`.
 - **Experiencia**: `url` es opcional; si existe, el nombre de la empresa se muestra como enlace. `stages` agrupa varias etapas en una misma empresa (Byma-ve). Textos en primera persona y con resultados concretos.
 - **Testimonios**: tienen `role` (cargo y empresa).
 - **Imágenes**: van en `src/assets` e importadas en `src/data`; Astro las convierte a WebP. Los íconos son SVG de Ionicons 5.5.2 copiados en `src/icons` y se insertan con `<Icon name="…" />` (`src/components/Icon.astro`); no se carga ningún script de terceros.
-- **Base path**: `astro.config.mjs` lee `SITE_URL` y `BASE_PATH`. Por defecto el sitio es `https://roberth.inscode.pe` (Cloudflare Workers, raíz); el workflow de GitHub Pages usa `/PortfolioRepo`. Usar siempre `homeUrl()` / `withBase()` para rutas internas. En Git Bash de Windows, exportar `MSYS_NO_PATHCONV=1` al probar `BASE_PATH`, o la ruta se convierte a una ruta de Windows.
+- **Base path**: `astro.config.mjs` lee `SITE_URL` y `BASE_PATH`. Por defecto el sitio es `https://roberth.inscode.pe` (Cloudflare Workers, raíz). `BASE_PATH` permite publicar en una subcarpeta si hiciera falta. Usar siempre `homeUrl()` / `withBase()` para rutas internas. En Git Bash de Windows, exportar `MSYS_NO_PATHCONV=1` al probar `BASE_PATH`, o la ruta se convierte a una ruta de Windows.
 
 ## Despliegue
 
 - Cloudflare Workers, con dominio propio `roberth.inscode.pe` (antes `portfoliorepo.tsroberth64.workers.dev`): `wrangler.jsonc` sirve `dist/`; el build en el panel debe ser `npm run build`.
-- GitHub Pages: `.github/workflows/deploy-pages.yml`; la fuente de Pages debe ser "GitHub Actions".
 
 ## Convenciones
 

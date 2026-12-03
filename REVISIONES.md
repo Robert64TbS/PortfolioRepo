@@ -92,8 +92,8 @@ Decisión: migrar el sitio a [Astro](https://astro.build) **después** de correg
 - [x] Dividir `index.html` en componentes: Sidebar, Navbar, About, Resume, Portfolio, Contact, Modal.
 - [x] Reescribir la interactividad mínima (navegación entre secciones, filtros, modal, formulario Formspree) como scripts del cliente.
 - [x] Resolver aquí la sección 5: metaetiquetas y Open Graph por idioma, imágenes WebP, `aria-label`, mensajes del formulario sin `alert()`.
-- [x] Configurar el despliegue: `wrangler.jsonc` (Cloudflare Workers) y workflow de GitHub Pages.
-- [ ] **(Pendiente: acción del autor)** Cloudflare: comando de build `npm run build` en el panel. GitHub: Settings → Pages → Source = "GitHub Actions".
+- [x] Configurar el despliegue: `wrangler.jsonc` (Cloudflare Workers). El workflow de GitHub Pages se eliminó (dic 2026) y Pages se desactiva: el sitio solo se publica en Cloudflare.
+- [x] Cloudflare: comando de build `npm run build` en el panel (el sitio ya se publica en `roberth.inscode.pe`). GitHub Pages: desactivarlo en Settings → Pages, o cada push falla al intentar compilar con Jekyll.
 - [x] Actualizar `README.md` y `CLAUDE.md` con la nueva estructura y comandos (`npm run dev`, `npm run build`).
 
 ## 8. Auditoría de impeccable (después de la migración)

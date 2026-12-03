@@ -3,7 +3,6 @@
 Portafolio personal de **Roberth Torres Solano**, desarrollador backend (PHP / Laravel / MySQL) en Lima, Perú.
 
 - Sitio: <https://roberth.inscode.pe>
-- También en GitHub Pages: <https://robert64tbs.github.io/PortfolioRepo/>
 - Idiomas: español (`/`), inglés (`/en/`) y portugués (`/pt/`)
 
 ## Tecnologías
@@ -45,5 +44,4 @@ Para agregar o editar un proyecto, una experiencia o un testimonio, se modifica 
 
 ## Despliegue
 
-- **Cloudflare Workers** (sitio principal): `wrangler.jsonc` publica `dist/`. En el panel de Cloudflare el comando de build debe ser `npm run build`.
-- **GitHub Pages**: el workflow `.github/workflows/deploy-pages.yml` compila con `BASE_PATH=/PortfolioRepo` en cada push a `main`. En *Settings → Pages* la fuente debe ser **GitHub Actions**.
+- **Cloudflare Workers** (`roberth.inscode.pe`): `wrangler.jsonc` publica `dist/` en cada push a `main`. En el panel de Cloudflare el comando de build debe ser `npm run build`.
