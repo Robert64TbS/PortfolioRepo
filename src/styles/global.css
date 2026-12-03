@@ -124,7 +124,7 @@ img {
 }
 
 
-ion-icon,
+.icon,
 a,
 button,
 time,
@@ -226,7 +226,7 @@ article {
   z-index: -1;
 }
 
-.icon-box ion-icon {
+.icon-box .icon {
   --ionicon-stroke-width: 35px;
 }
 
@@ -844,7 +844,7 @@ main {
   opacity: 1;
 }
 
-.modal-close-btn ion-icon {
+.modal-close-btn .icon {
   --ionicon-stroke-width: 50px;
 }
 
@@ -1113,7 +1113,7 @@ main {
 
 .project-item.active {
   display: block;
-  animation: scaleUp 0.25s ease forwards;
+  animation: scaleUp 0.25s ease both; /* both: durante el retraso escalonado ya parte reducida */
 }
 
 @keyframes scaleUp {
@@ -1177,7 +1177,7 @@ main {
   opacity: 1;
 }
 
-.project-item-icon-box ion-icon {
+.project-item-icon-box .icon {
   --ionicon-stroke-width: 50px;
 }
 
@@ -1285,7 +1285,7 @@ textarea.form-input::-webkit-resizer {
   box-shadow: var(--shadow-3);
 }
 
-.form-btn.form-btn-small ion-icon {
+.form-btn.form-btn-small .icon {
   font-size: 20px !important;
 }
 
@@ -1324,7 +1324,7 @@ textarea.form-input::-webkit-resizer {
   transition: var(--transition-1);
 }
 
-.form-btn ion-icon {
+.form-btn .icon {
   font-size: 16px;
 }
 
@@ -1514,7 +1514,7 @@ textarea.form-input::-webkit-resizer {
     font-size: var(--fs-8);
   }
 
-  .info_more-btn ion-icon {
+  .info_more-btn .icon {
     display: none;
   }
 
@@ -1727,7 +1727,7 @@ textarea.form-input::-webkit-resizer {
     padding: 16px 20px;
   }
 
-  .form-btn ion-icon {
+  .form-btn .icon {
     font-size: 18px;
   }
 
@@ -2238,6 +2238,30 @@ textarea.form-input::-webkit-resizer {
   font-weight: var(--fw-500);
 }
 
+/* Empresa con sitio web: enlace con el mismo color que los enlaces de proyectos */
+.timeline-list .timeline-company-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--orange-yellow-crayola);
+}
+
+/* Etapas dentro de una misma empresa: lista con una línea a la izquierda */
+.timeline-stages {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 1px solid var(--jet);
+}
+
+.timeline-stage:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.timeline-list .timeline-company-link:hover,
+.timeline-list .timeline-company-link:focus-visible {
+  text-decoration: underline;
+}
+
 /* Habilidades con nombre visible */
 .skills {
   margin-bottom: 15px;
@@ -2408,4 +2432,63 @@ textarea.form-input::-webkit-resizer {
 /* Superficies del navegador */
 .form-input {
   caret-color: var(--orange-yellow-crayola);
+}
+
+/* Íconos SVG en línea (componente Icon.astro, reemplaza al script de Ionicons) */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* Grosor configurable como en Ionicons (--ionicon-stroke-width en .icon-box, modal, etc.) */
+.icon svg [stroke-width="32"] {
+  stroke-width: var(--ionicon-stroke-width, 32px);
+}
+
+/* Pantallas táctiles: sin hover, los logos de habilidades se muestran siempre en color */
+@media (hover: none) {
+  .skills-list .skill-item .skill-icon {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+/* Servicios: al pasar el mouse la tarjeta sube un poco y el borde toma el dorado del sitio */
+.service-item {
+  transition: transform var(--transition-1, 0.25s ease);
+}
+
+.service-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom right, var(--orange-yellow-crayola), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -2;
+}
+
+@media (hover: hover) {
+  .service-item:hover {
+    transform: translateY(-3px);
+  }
+
+  .service-item:hover::after {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-item:hover {
+    transform: none;
+  }
 }

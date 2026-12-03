@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { withBase } from '../i18n/utils';
@@ -23,7 +24,7 @@ const t = useTranslations(lang);
       <p class="title">{t('sidebar.role')}</p>
 
       <a href={withBase(profile.cv)} class="form-btn form-btn-small" download>
-        <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+        <Icon name="download-outline" />
         <span>{t('sidebar.download')}</span>
       </a>
     </div>
@@ -36,7 +37,7 @@ const t = useTranslations(lang);
       aria-controls="sidebar-contacts"
     >
       <span>{t('sidebar.showContacts')}</span>
-      <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+      <Icon name="chevron-down" />
     </button>
   </div>
 
@@ -46,7 +47,7 @@ const t = useTranslations(lang);
     <ul class="contacts-list">
       <li class="contact-item">
         <div class="icon-box" aria-hidden="true">
-          <ion-icon name="mail-outline"></ion-icon>
+          <Icon name="mail-outline" />
         </div>
         <div class="contact-info">
           <p class="contact-title">{t('sidebar.email')}</p>
@@ -56,7 +57,7 @@ const t = useTranslations(lang);
 
       <li class="contact-item">
         <div class="icon-box" aria-hidden="true">
-          <ion-icon name="logo-whatsapp"></ion-icon>
+          <Icon name="logo-whatsapp" />
         </div>
         <div class="contact-info">
           <p class="contact-title">{t('sidebar.phone')}</p>
@@ -68,7 +69,7 @@ const t = useTranslations(lang);
 
       <li class="contact-item">
         <div class="icon-box" aria-hidden="true">
-          <ion-icon name="location-outline"></ion-icon>
+          <Icon name="location-outline" />
         </div>
         <div class="contact-info">
           <p class="contact-title">{t('sidebar.location')}</p>
@@ -82,12 +83,12 @@ const t = useTranslations(lang);
     <ul class="social-list">
       <li class="social-item">
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label={t('social.linkedin')}>
-          <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+          <Icon name="logo-linkedin" />
         </a>
       </li>
       <li class="social-item">
         <a href={profile.github} target="_blank" rel="noopener noreferrer" class="social-link" aria-label={t('social.github')}>
-          <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
+          <Icon name="logo-github" />
         </a>
       </li>
     </ul>

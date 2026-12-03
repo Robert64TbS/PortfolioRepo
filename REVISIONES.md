@@ -71,7 +71,7 @@ Marca cada punto con `[x]` cuando quede resuelto.
 
 ## 6. Extras opcionales
 
-- [ ] Dominio propio (p. ej. `roberthtorres.dev`).
+- [x] Dominio propio: `roberth.inscode.pe` (subdominio de InsCode, en Cloudflare). `SITE_URL` por defecto actualizado en `astro.config.mjs`.
 - [ ] Analítica ligera (Plausible o GoatCounter).
 - [ ] Modo claro / mejoras de accesibilidad.
 
@@ -110,8 +110,8 @@ Corregido:
 - [x] Proyectos y testimonios como `<button>` (antes `<a href="#">` y `<div>` clicables), foco visible en todo.
 
 Pendiente (menor):
-- [ ] Ionicons se carga desde unpkg (2 scripts de terceros); reemplazar por SVG locales.
-- [ ] Logos de skills en gris al 60 % hasta pasar el mouse; en pantallas táctiles nunca se ven en color.
+- [x] Ionicons se cargaba desde unpkg (2 scripts de terceros) → SVG locales en `src/icons` con el componente `Icon.astro`.
+- [x] Logos de skills en gris al 60 % hasta pasar el mouse → en pantallas táctiles (`hover: none`) se muestran siempre en color.
 
 ---
 

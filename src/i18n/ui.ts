@@ -17,7 +17,7 @@ export const ui = {
   es: {
     'meta.title': 'Roberth Torres · Desarrollador Backend PHP / Laravel',
     'meta.description':
-      'Portafolio de Roberth Torres, desarrollador backend en Lima, Perú. Sistemas web con PHP, Laravel y MySQL, integraciones con Amazon S3 y Google Drive.',
+      'Portafolio de Roberth Torres, desarrollador backend en Lima, Perú, y fundador de InsCode. Sistemas a medida con PHP, Laravel y MySQL, y webs con Astro y Next.js.',
     'meta.hiddenTitle': '¡Tu café se derramó!',
     'sidebar.role': 'Desarrollador Backend · PHP / Laravel',
     'sidebar.download': 'Descargar CV',
@@ -63,7 +63,7 @@ export const ui = {
   en: {
     'meta.title': 'Roberth Torres · Backend Developer PHP / Laravel',
     'meta.description':
-      'Portfolio of Roberth Torres, a backend developer in Lima, Peru. Web systems with PHP, Laravel and MySQL, integrations with Amazon S3 and Google Drive.',
+      'Portfolio of Roberth Torres, a backend developer in Lima, Peru, and founder of InsCode. Custom systems with PHP, Laravel and MySQL, and websites with Astro and Next.js.',
     'meta.hiddenTitle': 'Your coffee spilled!',
     'sidebar.role': 'Backend Developer · PHP / Laravel',
     'sidebar.download': 'Download CV',
@@ -109,7 +109,7 @@ export const ui = {
   pt: {
     'meta.title': 'Roberth Torres · Desenvolvedor Backend PHP / Laravel',
     'meta.description':
-      'Portfólio de Roberth Torres, desenvolvedor backend em Lima, Peru. Sistemas web com PHP, Laravel e MySQL, integrações com Amazon S3 e Google Drive.',
+      'Portfólio de Roberth Torres, desenvolvedor backend em Lima, Peru, e fundador da InsCode. Sistemas sob medida com PHP, Laravel e MySQL, e sites com Astro e Next.js.',
     'meta.hiddenTitle': 'Seu café derramou!',
     'sidebar.role': 'Desenvolvedor Backend · PHP / Laravel',
     'sidebar.download': 'Baixar CV',

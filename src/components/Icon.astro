@@ -1,0 +1,18 @@
+---
+// Ícono SVG en línea (Ionicons 5.5.2, MIT), copiado en src/icons para no cargar scripts de terceros.
+// Para agregar uno: descargar https://unpkg.com/ionicons@5.5.2/dist/svg/<nombre>.svg a src/icons
+// y quitarle <title> y class="ionicon". Los íconos son decorativos: el texto vecino da el nombre.
+const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const svg = icons[`../icons/${name}.svg`];
+if (!svg) throw new Error(`Ícono no encontrado: src/icons/${name}.svg`);
+---
+
+<!-- <i> y no <span>: global.css tiene reglas para span (p. ej. .info_more-btn span) que no deben tocar los íconos -->
+<i class:list={['icon', className]} aria-hidden="true" set:html={svg} />

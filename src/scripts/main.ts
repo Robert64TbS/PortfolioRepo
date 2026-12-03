@@ -56,8 +56,17 @@ const filterSelect = $<HTMLSelectElement>('[data-filter-select]');
 const filterItems = $$('[data-filter-item]');
 
 function applyFilter(value: string) {
+  // Quitar y volver a poner .active (con un reflow entre medio) reinicia la animación
+  // también en las tarjetas que ya estaban visibles, p. ej. al pasar de "Todos" a una categoría.
+  filterItems.forEach((item) => item.classList.remove('active'));
+  void document.body.offsetWidth;
+  // Entrada escalonada: cada tarjeta visible empieza 40 ms después de la anterior (máx. 320 ms)
+  let visible = 0;
   filterItems.forEach((item) => {
-    item.classList.toggle('active', value === 'all' || item.dataset.category === value);
+    if (value === 'all' || item.dataset.category === value) {
+      item.style.animationDelay = `${Math.min(visible++, 8) * 40}ms`;
+      item.classList.add('active');
+    }
   });
   filterBtns.forEach((btn) => {
     const active = btn.dataset.filterBtn === value;

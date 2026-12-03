@@ -15,9 +15,9 @@ export const education: Education[] = [
       pt: "Universidade Tecnológica do Peru (UTP)",
     },
     period: {
-      es: "2024 — Presente (Cursos Convalidados)",
-      en: "2024 — Present (Validated Courses)",
-      pt: "2024 — Presente (Disciplinas Convalidadas)",
+      es: "2024 — Presente",
+      en: "2024 — Present",
+      pt: "2024 — Presente",
     },
     text: {
       es: "Inicié estudios en Ingeniería de Software en la UTP, convalidando varios cursos gracias a mi formación previa en SENATI. Esta etapa me permitió fortalecer conocimientos clave en fundamentos de ingeniería de software.",
